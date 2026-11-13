@@ -3,12 +3,15 @@ FROM python:3.11-slim AS builder
 WORKDIR /app
 
 COPY requirements.txt .
-RUN pip install --no-cache-dir --upgrade pip && \
+RUN pip install --no-cache-dir --upgrade pip==26.2.2 setuptools==84.2.1 wheel==0.48.0 && \
     pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
 FROM python:3.11-slim
+
+# Security updates the base image may not have picked up yet.
+RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 

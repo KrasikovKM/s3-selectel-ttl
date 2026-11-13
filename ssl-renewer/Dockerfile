@@ -1,6 +1,6 @@
-FROM alpine:3.20
+FROM alpine:3.24
 
-RUN apk add --no-cache bash curl git openssl coreutils ca-certificates tzdata python3 \
+RUN apk upgrade --no-cache && apk add --no-cache bash curl git openssl coreutils ca-certificates tzdata python3 \
     && git clone --depth 1 https://github.com/acmesh-official/acme.sh.git /tmp/acme.sh \
     && cd /tmp/acme.sh \
     && ./acme.sh --install --nocron --noprofile --home /opt/acme-install \
