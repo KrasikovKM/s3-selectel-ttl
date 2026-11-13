@@ -19,6 +19,11 @@ COPY --from=builder /usr/local/lib/python3.11/site-packages /usr/local/lib/pytho
 COPY --from=builder /usr/local/bin /usr/local/bin
 COPY --from=builder /app /app
 
+# Build tooling is not needed at runtime; it only adds its vendored libraries to the scan.
+RUN cd /usr/local/lib/python3.11/site-packages && \
+    rm -rf pip pip-* setuptools setuptools-* pkg_resources _distutils_hack distutils-precedence.pth wheel wheel-* && \
+    rm -f /usr/local/bin/pip /usr/local/bin/pip3* /usr/local/bin/wheel
+
 EXPOSE 8000
 
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
