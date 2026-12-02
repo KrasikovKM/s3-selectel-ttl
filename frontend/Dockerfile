@@ -3,7 +3,9 @@ FROM node:20-alpine AS builder
 WORKDIR /app
 
 COPY package.json package-lock.json* ./
-RUN npm install
+# The npm registry stalls on a share of connections from the build server:
+# keep npm's cache between builds and retry instead of failing the deploy.
+RUN --mount=type=cache,target=/root/.npm sh -c 'for i in 1 2 3 4 5 6; do npm install && exit 0; sleep 2; done; exit 1'
 
 COPY . .
 RUN npm run build
